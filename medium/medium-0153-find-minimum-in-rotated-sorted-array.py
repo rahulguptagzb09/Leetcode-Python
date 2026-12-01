@@ -1,5 +1,5 @@
 """
-https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/
+https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
 153. Find Minimum in Rotated Sorted Array
 Suppose an array of length n sorted in ascending order is rotated between 1 and n times. For example, the array nums = [0,1,2,4,5,6,7] might become:
 [4,5,6,7,0,1,2] if it was rotated 4 times.
@@ -18,7 +18,7 @@ Explanation: The original array was [0,1,2,4,5,6,7] and it was rotated 4 times.
 Example 3:
 Input: nums = [11,13,15,17]
 Output: 11
-Explanation: The original array was [11,13,15,17] and it was rotated 4 times. 
+Explanation: The original array was [11,13,15,17] and it was rotated 4 times.
 Constraints:
 n == nums.length
 1 <= n <= 5000
@@ -33,6 +33,7 @@ Hint 3
 All the elements to the left of inflection point > first element of the array.
 All the elements to the right of inflection point < first element of the array.
 """
+
 # Time - O(logn)
 # Space - O(1)
 
@@ -41,13 +42,14 @@ from typing import List
 
 class Solution:
     def findMin(self, nums: List[int]) -> int:
+        # Binary Search
         res = nums[0]
         l, r = 0, len(nums) - 1
         while l <= r:
-            if nums[l] <= nums[r]:
+            if nums[l] < nums[r]:
                 res = min(res, nums[l])
                 break
-            m = (l + r) // 2
+            m = l + (r - l) // 2
             res = min(res, nums[m])
             if nums[m] >= nums[l]:
                 l = m + 1
@@ -55,7 +57,8 @@ class Solution:
                 r = m - 1
         return res
 
+
 sol = Solution()
-print(sol.findMin(nums = [3,4,5,1,2]))
-print(sol.findMin(nums = [4,5,6,7,0,1,2]))
-print(sol.findMin(nums = [11,13,15,17]))
+print(sol.findMin(nums=[3, 4, 5, 1, 2]))
+print(sol.findMin(nums=[4, 5, 6, 7, 0, 1, 2]))
+print(sol.findMin(nums=[11, 13, 15, 17]))
