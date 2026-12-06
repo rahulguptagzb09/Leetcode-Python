@@ -1,5 +1,5 @@
 """
-https://leetcode.com/problems/lru-cache/description/
+https://leetcode.com/problems/lru-cache/
 146. LRU Cache
 Design a data structure that follows the constraints of a Least Recently Used (LRU) cache.
 Implement the LRUCache class:
@@ -30,34 +30,40 @@ Constraints:
 0 <= value <= 105
 At most 2 * 105 calls will be made to get and put.
 """
+
 # Time - O(1)
 # Space - O(n)
 
-class Node:
-    
-    def __init__(self, key, val) -> None:
-        self.key, self.val = key, val
-        self.prev = self.next = None
+
+class ListNode:
+
+    def __init__(self, key, val):
+        self.key = key
+        self.val = val
+        self.prev = None
+        self.nxt = None
+
 
 class LRUCache:
+    #  Linked List
 
     def __init__(self, capacity: int):
         self.cap = capacity
-        self.cache = {} # map key to node
-        # left = LRU, right = most recent
-        self.left, self.right = Node(0, 0), Node(0, 0)
-        self.left.next, self.right.prev = self.right, self.left        
+        self.cache = {}  # key -> node
+        # left -> LRU, right -> most recent
+        self.left, self.right = ListNode(0, 0), ListNode(0, 0)
+        self.left.nxt, self.right.prev = self.right, self.left
 
     # remove node from list
     def remove(self, node):
-        prev, nxt = node.prev, node.next
-        prev.next, nxt.prev = nxt, prev
+        prev, nxt = node.prev, node.nxt
+        prev.nxt, nxt.prev = nxt, prev
 
-    # insert node at right
+    # insert node at right of the list
     def insert(self, node):
         prev, nxt = self.right.prev, self.right
-        prev.next = nxt.prev = node
-        node.next, node.prev = nxt, prev
+        prev.nxt = nxt.prev = node
+        node.nxt, node.prev = nxt, prev
 
     def get(self, key: int) -> int:
         if key in self.cache:
@@ -69,13 +75,15 @@ class LRUCache:
     def put(self, key: int, value: int) -> None:
         if key in self.cache:
             self.remove(self.cache[key])
-        self.cache[key] = Node(key, value)
+        self.cache[key] = ListNode(key, value)
         self.insert(self.cache[key])
         if len(self.cache) > self.cap:
-            # remove from the list and delete the LRU from the hashmap
-            lru = self.left.next
+            # remove from the list and delete LRU from the cache
+            lru = self.left.nxt
             self.remove(lru)
-            del self.cache[lru.key]
+            self.cache.pop(lru.key, None)  # del self.cache[lru.key]
+        return self.cache
+
 
 # Your LRUCache object will be instantiated and called as such:
 # obj = LRUCache(capacity)
