@@ -1,5 +1,5 @@
 """
-https://leetcode.com/problems/gas-station/description/
+https://leetcode.com/problems/gas-station/
 134. Gas Station
 There are n gas stations along a circular route, where the amount of gas at the ith station is gas[i].
 You have a car with an unlimited gas tank and it costs cost[i] of gas to travel from the ith station to its next (i + 1)th station. You begin the journey with an empty tank at one of the gas stations.
@@ -29,7 +29,9 @@ Constraints:
 n == gas.length == cost.length
 1 <= n <= 105
 0 <= gas[i], cost[i] <= 104
+The input is generated such that the answer is unique.
 """
+
 # Time - O(n)
 # Space - O(1)
 
@@ -38,17 +40,19 @@ from typing import List
 
 class Solution:
     def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:
+        # Greedy
         if sum(gas) < sum(cost):
             return -1
         total = 0
         res = 0
-        for i in range(len(gas)):
-            total += (gas[i] - cost[i])
+        for i, g in enumerate(gas):
+            total += g - cost[i]
             if total < 0:
                 total = 0
                 res = i + 1
         return res
 
+
 sol = Solution()
-print(sol.canCompleteCircuit(gas = [1,2,3,4,5], cost = [3,4,5,1,2]))
-print(sol.canCompleteCircuit(gas = [2,3,4], cost = [3,4,3]))
+print(sol.canCompleteCircuit(gas=[1, 2, 3, 4, 5], cost=[3, 4, 5, 1, 2]))
+print(sol.canCompleteCircuit(gas=[2, 3, 4], cost=[3, 4, 3]))
