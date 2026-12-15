@@ -1,5 +1,5 @@
 """
-https://leetcode.com/problems/clone-graph/description/
+https://leetcode.com/problems/clone-graph/
 133. Clone Graph
 Given a reference of a node in a connected undirected graph.
 Return a deep copy (clone) of the graph.
@@ -35,27 +35,66 @@ Node.val is unique for each node.
 There are no repeated edges and no self-loops in the graph.
 The Graph is connected and all nodes can be visited starting from the given node.
 """
+
 # Time - O(n)
 # Space - O(n)
+
+from typing import Optional
 
 
 # Definition for a Node.
 class Node:
-    def __init__(self, val = 0, neighbors = None):
+    def __init__(self, val=0, neighbors=None):
         self.val = val
         self.neighbors = neighbors if neighbors is not None else []
 
-from typing import Optional
+
 class Solution:
-    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
+    def cloneGraph(self, node: Optional["Node"]) -> Optional["Node"]:
+        # Graphs
+        # Recursive Depth First Search DFS
         old_to_new = {}
-        
+
         def dfs(node):
             if node in old_to_new:
                 return old_to_new[node]
-            copy = Node(node.val)
-            old_to_new[node] = copy
-            for nei in node.neighbors:
-                copy.neighbors.append(dfs(nei))
-            return copy
+            copy_node = Node(node.val)
+            old_to_new[node] = copy_node
+            for neig in node.neighbors:
+                copy_node.neighbors.append(dfs(neig))
+            return copy_node
+
         return dfs(node) if node else None
+
+
+# Test cases
+test_cases = [[[2, 4], [1, 3], [2, 4], [1, 3]], [[]], []]
+
+for i, adjList in enumerate(test_cases):
+    if not adjList:
+        original_graph = None
+    else:
+        nodes = [Node(j + 1) for j in range(len(adjList))]
+        for k, neighbors in enumerate(adjList):
+            nodes[k].neighbors = [nodes[l - 1] for l in neighbors]
+        original_graph = nodes[0]
+    solution = Solution()
+    cloned_graph = solution.cloneGraph(original_graph)
+    if not cloned_graph:
+        cloned_adjList = []
+    else:
+        cloned_adjList = []
+        visited = set()
+        stack = [cloned_graph]
+        while stack:
+            n = stack.pop()
+            if n.val not in visited:
+                visited.add(n.val)
+                cloned_adjList.append([nei.val for nei in n.neighbors])
+                for nei in n.neighbors:
+                    if nei.val not in visited:
+                        stack.append(nei)
+    print(f"Test Case {i + 1}:")
+    print("Original Adjacency List:", adjList)
+    print("Cloned Adjacency List:", cloned_adjList)
+    print()
