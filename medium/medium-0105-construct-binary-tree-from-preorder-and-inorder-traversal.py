@@ -8,7 +8,7 @@ Output: [3,9,20,null,null,15,7]
         3
     9       20
         15      7
-Example 2: 
+Example 2:
 Input: preorder = [-1], inorder = [-1]
 Output: [-1]
 Constraints:
@@ -20,6 +20,7 @@ Each value of inorder also appears in preorder.
 preorder is guaranteed to be the preorder traversal of the tree.
 inorder is guaranteed to be the inorder traversal of the tree.
 """
+
 # Time - O(n+m)
 # Space - O(n+m)
 
@@ -32,12 +33,49 @@ class TreeNode:
         self.val = val
         self.left = left
         self.right = right
+
+
 class Solution:
+
     def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
+        # Trees
         if not preorder or not inorder:
             return None
         root = TreeNode(preorder[0])
-        mid =  inorder.index(preorder[0])
-        root.left = self.buildTree(preorder[1:mid + 1], inorder[:mid])
-        root.right = self.buildTree(preorder[mid + 1:], inorder[mid + 1:])
+        mid = inorder.index(preorder[0])
+        root.left = self.buildTree(preorder[1 : mid + 1], inorder[:mid])
+        root.right = self.buildTree(preorder[mid + 1 :], inorder[mid + 1 :])
         return root
+
+
+# Function to print the tree in level order to verify the structure
+def print_tree(root):
+    if not root:
+        return "[]"
+    result = []
+    queue = [root]
+    while queue:
+        node = queue.pop(0)
+        if node:
+            result.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+        else:
+            result.append(None)
+    # Remove trailing None values for better representation
+    while result and result[-1] is None:
+        result.pop()
+    return result
+
+
+# Example 1
+preorder1 = [3, 9, 20, 15, 7]
+inorder1 = [9, 3, 15, 20, 7]
+root1 = Solution().buildTree(preorder1, inorder1)
+print("Example 1 Output:", print_tree(root1))
+
+# Example 2
+preorder2 = [-1]
+inorder2 = [-1]
+root2 = Solution().buildTree(preorder2, inorder2)
+print("Example 2 Output:", print_tree(root2))
