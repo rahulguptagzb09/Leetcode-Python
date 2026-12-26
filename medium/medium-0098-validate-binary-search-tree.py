@@ -17,6 +17,7 @@ Constraints:
 The number of nodes in the tree is in the range [1, 104].
 -231 <= Node.val <= 231 - 1
 """
+
 # Time - O(n)
 # Space - O(n)
 
@@ -25,18 +26,44 @@ from typing import Optional
 
 # Definition for a binary tree node.
 class TreeNode:
+
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
+
+
 class Solution:
+
     def isValidBST(self, root: Optional[TreeNode]) -> bool:
+        # Trees
+        # Depth First Search DFS Recursive
 
         def valid(node, left, right):
             if not node:
                 return True
             if not (node.val < right and node.val > left):
                 return False
-            return (valid(node.left, left, node.val) and valid(node.right, node.val, right))
+            return valid(node.left, left, node.val) and valid(
+                node.right, node.val, right
+            )
 
-        return valid(root, float("-inf"), float("-inf"))
+        return valid(root, float("-inf"), float("inf"))
+
+
+# Example 1: root = [2,1,3]
+root1 = TreeNode(2)
+root1.left = TreeNode(1)
+root1.right = TreeNode(3)
+
+# Example 2: root = [5,1,4,null,null,3,6]
+root2 = TreeNode(5)
+root2.left = TreeNode(1)
+root2.right = TreeNode(4)
+root2.right.left = TreeNode(3)
+root2.right.right = TreeNode(6)
+
+# Run examples
+sol = Solution()
+print("Example 1:", sol.isValidBST(root1))  # Output: True
+print("Example 2:", sol.isValidBST(root2))  # Output: False
