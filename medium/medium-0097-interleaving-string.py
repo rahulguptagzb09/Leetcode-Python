@@ -1,8 +1,8 @@
 """
-https://leetcode.com/problems/interleaving-string/description/
+https://leetcode.com/problems/interleaving-string/
 97. Interleaving String
 Given strings s1, s2, and s3, find whether s3 is formed by an interleaving of s1 and s2.
-An interleaving of two strings s and t is a configuration where s and t are divided into n and m 
+An interleaving of two strings s and t is a configuration where s and t are divided into n and m
 substrings respectively, such that:
 s = s1 + s2 + ... + sn
 t = t1 + t2 + ... + tm
@@ -29,14 +29,35 @@ Constraints:
 s1, s2, and s3 consist of lowercase English letters.
 Follow up: Could you solve it using only O(s2.length) additional memory space?
 """
+
 # Time - O(n*m)
 # Space - O(n*m)
 
+
 class Solution:
     def isInterleave(self, s1: str, s2: str, s3: str) -> bool:
+        # 2-D Dynamic Programming
+        # Top Down Recursive Memoization Caching
+        # cache = {}
+
+        # def dfs(i, j):
+        #     if i >= len(s1) and j >= len(s2):
+        #         return True
+        #     if (i, j) in cache:
+        #         return cache[(i, j)]
+        #     if i < len(s1) and s1[i] == s3[i + j] and dfs(i + 1, j):
+        #         return True
+        #     if j < len(s2) and s2[j] == s3[i + j] and dfs(i, j + 1):
+        #         return True
+        #     cache[(i, j)] = False
+        #     return False
+
+        # return dfs(0, 0)
+
+        # Bottom Up Dynamic Programming
         if len(s1) + len(s2) != len(s3):
             return False
-        dp = [ [False] * (len(s2) + 1) for i in range(len(s1) + 1) ]
+        dp = [[False] * (len(s2) + 1) for _ in range(len(s1) + 1)]
         dp[len(s1)][len(s2)] = True
         for i in range(len(s1), -1, -1):
             for j in range(len(s2), -1, -1):
@@ -46,7 +67,8 @@ class Solution:
                     dp[i][j] = True
         return dp[0][0]
 
+
 sol = Solution()
-print(sol.isInterleave(s1 = "aabcc", s2 = "dbbca", s3 = "aadbbcbcac"))
-print(sol.isInterleave(s1 = "aabcc", s2 = "dbbca", s3 = "aadbbbaccc"))
-print(sol.isInterleave(s1 = "", s2 = "", s3 = ""))
+print(sol.isInterleave(s1="aabcc", s2="dbbca", s3="aadbbcbcac"))
+print(sol.isInterleave(s1="aabcc", s2="dbbca", s3="aadbbbaccc"))
+print(sol.isInterleave(s1="", s2="", s3=""))
